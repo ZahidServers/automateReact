@@ -1,0 +1,48 @@
+[{
+  "_id": {
+    "$oid": "69034b0b4bb9bcee882420d4"
+  },
+  "name": "Mohammed Zahid Imtiyaz Wadiwale",
+  "email": "zahid.wadiwale1234@gmail.com",
+  "password": "$2b$10$y3fgByYR6yHBvuRJ15Zu7OKDR5Ad5LO2WntFl5EcmW1iQNN1XGNEG",
+  "createdAt": {
+    "$date": "2025-10-30T11:24:59.674Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "690352e64bb9bcee882420e6"
+  },
+  "name": "abcd one",
+  "email": "abc@abc.com",
+  "password": "$2b$10$oeh2vWMzbmlMPzMByd0LKepq4PZh7qm8tAfvpZLcR/RAJ./Cs9lEG",
+  "createdAt": {
+    "$date": "2025-10-30T11:58:30.621Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6903a7465a8d68a4e68816e3"
+  },
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "$2b$10$sqao.MuxMXu3KHPyoTnlq.6Ygaqkvf6eC2.DKe5eUhnrZ3Dzmfa0q",
+  "createdAt": {
+    "$date": "2025-10-30T17:58:30.628Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6903ac025a8d68a4e68816fa"
+  },
+  "name": "Eeraj Pillai",
+  "email": "abc@abcd.com",
+  "password": "$2b$10$Wq.rtgVtYuw4u93gWNoFoOKwys2e/AsxGob6HVT9NH7DrZe8Om2tq",
+  "createdAt": {
+    "$date": "2025-10-30T18:18:42.941Z"
+  },
+  "__v": 0
+}]

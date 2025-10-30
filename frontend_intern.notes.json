@@ -1,0 +1,30 @@
+[{
+  "_id": {
+    "$oid": "690357fd4bb9bcee882420f5"
+  },
+  "user": {
+    "$oid": "690352e64bb9bcee882420e6"
+  },
+  "title": "item 1",
+  "body": "this item 1",
+  "visibility": "private",
+  "createdAt": {
+    "$date": "2025-10-30T12:20:13.997Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "690358114bb9bcee882420fa"
+  },
+  "user": {
+    "$oid": "690352e64bb9bcee882420e6"
+  },
+  "title": "item 2",
+  "body": "this item 2  which is puiuiblic",
+  "visibility": "public",
+  "createdAt": {
+    "$date": "2025-10-30T12:20:33.968Z"
+  },
+  "__v": 0
+}]

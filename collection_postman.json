@@ -1,0 +1,151 @@
+{
+  "info": {
+    "name": "AutoMate Starter API",
+    "_postman_id": "auto-generated-autopaste",
+    "description": "Postman collection for AutoMate starter project (Auth, Profile, Notes CRUD). Set {{baseUrl}} and optionally import environment variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api","auth","register"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"Password123\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Auth - Login (save JWT to env)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api","auth","login"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"Password123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "try {",
+              "  const json = pm.response.json();",
+              "  if (json && json.token) {",
+              "    pm.environment.set('jwt', json.token);",
+              "    console.log('Saved jwt to environment');",
+              "  }",
+              "} catch (e) { console.warn('No JSON token in response'); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Profile - Get profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/auth/profile", "host": ["{{baseUrl}}"], "path": ["api","auth","profile"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Profile - Update profile",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/auth/profile", "host": ["{{baseUrl}}"], "path": ["api","auth","profile"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Name\",\n  \"bio\": \"Optional bio\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Notes - List notes",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/notes?q={{q}}", "host": ["{{baseUrl}}"], "path": ["api","notes"], "query": [{ "key": "q", "value": "{{q}}" }] }
+      },
+      "response": []
+    },
+    {
+      "name": "Notes - Create note",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/notes", "host": ["{{baseUrl}}"], "path": ["api","notes"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Buy BTC\",\n  \"body\": \"Buy 0.01 BTC if price dips\",\n  \"visibility\": \"private\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Notes - Get single note",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/notes/:id", "host": ["{{baseUrl}}"], "path": ["api","notes",":id"] }
+      },
+      "response": []
+    },
+    {
+      "name": "Notes - Update note",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/notes/:id", "host": ["{{baseUrl}}"], "path": ["api","notes",":id"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated title\",\n  \"body\": \"Updated body\"\n}"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Notes - Delete note",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwt}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": { "raw": "{{baseUrl}}/api/notes/:id", "host": ["{{baseUrl}}"], "path": ["api","notes",":id"] }
+      },
+      "response": []
+    }
+  ]
+}
